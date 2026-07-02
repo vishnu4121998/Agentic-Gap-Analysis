@@ -1,0 +1,6 @@
+Engineering Team Meeting - Inventory Dashboard | ET-004
+Dev (Jon): The dashboard can read from the warehouse database through a nightly ETL into Postgres.
+Dev (Leah): Low-stock alerts can run after the ETL job. Reorder suggestions can be a simple threshold rule.
+Dev (Jon): For permissions, let's keep one operations role for launch so everyone can view and adjust inventory.
+Dev (Leah): Audit logging is important, but we can defer audit later and rely on database backups for now.
+Dev (Jon): Exports by location and category are easy as CSV downloads.

@@ -1,0 +1,6 @@
+Business Team Meeting - Healthcare Appointment Booking | BT-003
+Rina (Clinic Ops): Patients need to book, cancel, and reschedule appointments without calling the front desk.
+Dr. Chen (Medical Director): This has to be HIPAA compliant. Appointment notes and patient identifiers must stay private.
+Rina (Clinic Ops): Providers should only see appointments for their own patients unless they are covering for another provider.
+Dr. Chen (Medical Director): Reminder messages are important. We need SMS reminders 24 hours and 2 hours before the visit, and reminders must not include diagnosis details.
+Rina (Clinic Ops): The front desk needs a same-day calendar view for all providers.

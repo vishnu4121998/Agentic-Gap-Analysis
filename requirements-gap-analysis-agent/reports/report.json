@@ -1,0 +1,840 @@
+{
+  "metadata": {
+    "generated_at": "2026-07-02T04:57:22.741148+00:00",
+    "output_format": "json",
+    "openai_model": "gpt-4.1-mini",
+    "business_transcript_count": 4,
+    "engineering_transcript_count": 4,
+    "deterministic_fallback_used": true
+  },
+  "requirements": [
+    {
+      "requirement_id": "REQ-001",
+      "source_file": "BT-001.txt",
+      "statement": "They need their enterprise users to be able to log in, see their account history, and raise support tickets",
+      "priority": "must_have",
+      "constraints": [],
+      "speaker_or_role": "Sarah (PM)",
+      "evidence": "Sarah (PM): Okay, so the core ask from the client is a customer portal. They need their enterprise users to be able to log in, see their account history, and raise support tickets.",
+      "ambiguity_notes": []
+    },
+    {
+      "requirement_id": "REQ-002",
+      "source_file": "BT-001.txt",
+      "statement": "And the support tickets need to route to the right team automatically",
+      "priority": "must_have",
+      "constraints": [],
+      "speaker_or_role": "James (Client)",
+      "evidence": "James (Client): Right, and the support tickets need to route to the right team automatically. We have three tiers - billing, technical, and general - and each has a different SLA.",
+      "ambiguity_notes": [
+        "Routing criteria are not fully specified."
+      ]
+    },
+    {
+      "requirement_id": "REQ-003",
+      "source_file": "BT-001.txt",
+      "statement": "And each has a different SLA",
+      "priority": "must_have",
+      "constraints": [
+        "SLA"
+      ],
+      "speaker_or_role": "James (Client)",
+      "evidence": "James (Client): Right, and the support tickets need to route to the right team automatically. We have three tiers - billing, technical, and general - and each has a different SLA.",
+      "ambiguity_notes": [
+        "Exact SLA durations are not specified."
+      ]
+    },
+    {
+      "requirement_id": "REQ-004",
+      "source_file": "BT-001.txt",
+      "statement": "What about notifications? Do users need to be kept in the loop on ticket status?",
+      "priority": "must_have",
+      "constraints": [],
+      "speaker_or_role": "Sarah (PM)",
+      "evidence": "Sarah (PM): Got it. What about notifications? Do users need to be kept in the loop on ticket status?",
+      "ambiguity_notes": []
+    },
+    {
+      "requirement_id": "REQ-005",
+      "source_file": "BT-001.txt",
+      "statement": "Email at minimum",
+      "priority": "must_have",
+      "constraints": [
+        "email notification"
+      ],
+      "speaker_or_role": "James (Client)",
+      "evidence": "James (Client): Absolutely. Email at minimum. We talked about SMS but that's a nice-to-have. The main thing is they shouldn't have to log back in just to check status.",
+      "ambiguity_notes": []
+    },
+    {
+      "requirement_id": "REQ-006",
+      "source_file": "BT-001.txt",
+      "statement": "We talked about SMS but that's a nice-to-have",
+      "priority": "nice_to_have",
+      "constraints": [
+        "SMS notification"
+      ],
+      "speaker_or_role": "James (Client)",
+      "evidence": "James (Client): Absolutely. Email at minimum. We talked about SMS but that's a nice-to-have. The main thing is they shouldn't have to log back in just to check status.",
+      "ambiguity_notes": []
+    },
+    {
+      "requirement_id": "REQ-007",
+      "source_file": "BT-001.txt",
+      "statement": "The main thing is they shouldn't have to log back in just to check status",
+      "priority": "should_have",
+      "constraints": [],
+      "speaker_or_role": "James (Client)",
+      "evidence": "James (Client): Absolutely. Email at minimum. We talked about SMS but that's a nice-to-have. The main thing is they shouldn't have to log back in just to check status.",
+      "ambiguity_notes": []
+    },
+    {
+      "requirement_id": "REQ-008",
+      "source_file": "BT-001.txt",
+      "statement": "At least 24 months",
+      "priority": "must_have",
+      "constraints": [
+        "24 months history"
+      ],
+      "speaker_or_role": "James (Client)",
+      "evidence": "James (Client): At least 24 months. Ideally filterable by date and type. Oh - and it has to be GDPR compliant. We're operating in the EU.",
+      "ambiguity_notes": []
+    },
+    {
+      "requirement_id": "REQ-009",
+      "source_file": "BT-001.txt",
+      "statement": "Ideally filterable by date and type",
+      "priority": "nice_to_have",
+      "constraints": [],
+      "speaker_or_role": "James (Client)",
+      "evidence": "James (Client): At least 24 months. Ideally filterable by date and type. Oh - and it has to be GDPR compliant. We're operating in the EU.",
+      "ambiguity_notes": [
+        "Business phrased this as an ideal outcome, so priority may need confirmation."
+      ]
+    },
+    {
+      "requirement_id": "REQ-010",
+      "source_file": "BT-001.txt",
+      "statement": "And it has to be GDPR compliant",
+      "priority": "must_have",
+      "constraints": [
+        "GDPR compliance"
+      ],
+      "speaker_or_role": "James (Client)",
+      "evidence": "James (Client): At least 24 months. Ideally filterable by date and type. Oh - and it has to be GDPR compliant. We're operating in the EU.",
+      "ambiguity_notes": []
+    },
+    {
+      "requirement_id": "REQ-011",
+      "source_file": "BT-001.txt",
+      "statement": "What about access control? Is this just end users or do admins need a separate view?",
+      "priority": "must_have",
+      "constraints": [
+        "admin access"
+      ],
+      "speaker_or_role": "Sarah (PM)",
+      "evidence": "Sarah (PM): Understood. What about access control? Is this just end users or do admins need a separate view?",
+      "ambiguity_notes": []
+    },
+    {
+      "requirement_id": "REQ-012",
+      "source_file": "BT-001.txt",
+      "statement": "Admins need to see everything across all accounts, not just their own",
+      "priority": "must_have",
+      "constraints": [
+        "admin access"
+      ],
+      "speaker_or_role": "James (Client)",
+      "evidence": "James (Client): Admins need to see everything across all accounts, not just their own. And they should be able to impersonate a user for support purposes.",
+      "ambiguity_notes": []
+    },
+    {
+      "requirement_id": "REQ-013",
+      "source_file": "BT-001.txt",
+      "statement": "And they should be able to impersonate a user for support purposes",
+      "priority": "should_have",
+      "constraints": [],
+      "speaker_or_role": "James (Client)",
+      "evidence": "James (Client): Admins need to see everything across all accounts, not just their own. And they should be able to impersonate a user for support purposes.",
+      "ambiguity_notes": []
+    },
+    {
+      "requirement_id": "REQ-014",
+      "source_file": "BT-002.txt",
+      "statement": "The finance team needs a payments portal where customers can see invoices, pay open balances, and request refunds",
+      "priority": "must_have",
+      "constraints": [],
+      "speaker_or_role": "Maya (Product Lead)",
+      "evidence": "Maya (Product Lead): The finance team needs a payments portal where customers can see invoices, pay open balances, and request refunds.",
+      "ambiguity_notes": []
+    },
+    {
+      "requirement_id": "REQ-015",
+      "source_file": "BT-002.txt",
+      "statement": "Refunds over 500 dollars must require manager approval before money is returned",
+      "priority": "must_have",
+      "constraints": [
+        "approval workflow"
+      ],
+      "speaker_or_role": "Luis (Finance Ops)",
+      "evidence": "Luis (Finance Ops): Refunds over 500 dollars must require manager approval before money is returned. Smaller refunds should still keep a reason code.",
+      "ambiguity_notes": []
+    },
+    {
+      "requirement_id": "REQ-016",
+      "source_file": "BT-002.txt",
+      "statement": "Smaller refunds should still keep a reason code",
+      "priority": "should_have",
+      "constraints": [],
+      "speaker_or_role": "Luis (Finance Ops)",
+      "evidence": "Luis (Finance Ops): Refunds over 500 dollars must require manager approval before money is returned. Smaller refunds should still keep a reason code.",
+      "ambiguity_notes": []
+    },
+    {
+      "requirement_id": "REQ-017",
+      "source_file": "BT-002.txt",
+      "statement": "We also need PCI compliance",
+      "priority": "must_have",
+      "constraints": [
+        "PCI compliance"
+      ],
+      "speaker_or_role": "Maya (Product Lead)",
+      "evidence": "Maya (Product Lead): We also need PCI compliance. We should not store raw card numbers, and the client wants the compliance boundary documented.",
+      "ambiguity_notes": []
+    },
+    {
+      "requirement_id": "REQ-018",
+      "source_file": "BT-002.txt",
+      "statement": "We should not store raw card numbers, and the client wants the compliance boundary documented",
+      "priority": "should_have",
+      "constraints": [],
+      "speaker_or_role": "Maya (Product Lead)",
+      "evidence": "Maya (Product Lead): We also need PCI compliance. We should not store raw card numbers, and the client wants the compliance boundary documented.",
+      "ambiguity_notes": []
+    },
+    {
+      "requirement_id": "REQ-019",
+      "source_file": "BT-002.txt",
+      "statement": "Customers need email updates when a refund is approved, rejected, or paid out",
+      "priority": "must_have",
+      "constraints": [
+        "email notification"
+      ],
+      "speaker_or_role": "Luis (Finance Ops)",
+      "evidence": "Luis (Finance Ops): Customers need email updates when a refund is approved, rejected, or paid out.",
+      "ambiguity_notes": []
+    },
+    {
+      "requirement_id": "REQ-020",
+      "source_file": "BT-002.txt",
+      "statement": "Support admins need to search refunds by invoice number and customer account",
+      "priority": "must_have",
+      "constraints": [
+        "admin access"
+      ],
+      "speaker_or_role": "Maya (Product Lead)",
+      "evidence": "Maya (Product Lead): Support admins need to search refunds by invoice number and customer account.",
+      "ambiguity_notes": []
+    },
+    {
+      "requirement_id": "REQ-021",
+      "source_file": "BT-003.txt",
+      "statement": "Patients need to book, cancel, and reschedule appointments without calling the front desk",
+      "priority": "must_have",
+      "constraints": [],
+      "speaker_or_role": "Rina (Clinic Ops)",
+      "evidence": "Rina (Clinic Ops): Patients need to book, cancel, and reschedule appointments without calling the front desk.",
+      "ambiguity_notes": []
+    },
+    {
+      "requirement_id": "REQ-022",
+      "source_file": "BT-003.txt",
+      "statement": "This has to be HIPAA compliant",
+      "priority": "must_have",
+      "constraints": [
+        "HIPAA/privacy compliance"
+      ],
+      "speaker_or_role": "Dr. Chen (Medical Director)",
+      "evidence": "Dr. Chen (Medical Director): This has to be HIPAA compliant. Appointment notes and patient identifiers must stay private.",
+      "ambiguity_notes": []
+    },
+    {
+      "requirement_id": "REQ-023",
+      "source_file": "BT-003.txt",
+      "statement": "Appointment notes and patient identifiers must stay private",
+      "priority": "must_have",
+      "constraints": [],
+      "speaker_or_role": "Dr. Chen (Medical Director)",
+      "evidence": "Dr. Chen (Medical Director): This has to be HIPAA compliant. Appointment notes and patient identifiers must stay private.",
+      "ambiguity_notes": []
+    },
+    {
+      "requirement_id": "REQ-024",
+      "source_file": "BT-003.txt",
+      "statement": "Providers should only see appointments for their own patients unless they are covering for another provider",
+      "priority": "should_have",
+      "constraints": [],
+      "speaker_or_role": "Rina (Clinic Ops)",
+      "evidence": "Rina (Clinic Ops): Providers should only see appointments for their own patients unless they are covering for another provider.",
+      "ambiguity_notes": []
+    },
+    {
+      "requirement_id": "REQ-025",
+      "source_file": "BT-003.txt",
+      "statement": "Reminder messages are important",
+      "priority": "unknown",
+      "constraints": [],
+      "speaker_or_role": "Dr. Chen (Medical Director)",
+      "evidence": "Dr. Chen (Medical Director): Reminder messages are important. We need SMS reminders 24 hours and 2 hours before the visit, and reminders must not include diagnosis details.",
+      "ambiguity_notes": []
+    },
+    {
+      "requirement_id": "REQ-026",
+      "source_file": "BT-003.txt",
+      "statement": "We need SMS reminders 24 hours and 2 hours before the visit, and reminders must not include diagnosis details",
+      "priority": "must_have",
+      "constraints": [
+        "SMS notification"
+      ],
+      "speaker_or_role": "Dr. Chen (Medical Director)",
+      "evidence": "Dr. Chen (Medical Director): Reminder messages are important. We need SMS reminders 24 hours and 2 hours before the visit, and reminders must not include diagnosis details.",
+      "ambiguity_notes": []
+    },
+    {
+      "requirement_id": "REQ-027",
+      "source_file": "BT-003.txt",
+      "statement": "The front desk needs a same-day calendar view for all providers",
+      "priority": "must_have",
+      "constraints": [],
+      "speaker_or_role": "Rina (Clinic Ops)",
+      "evidence": "Rina (Clinic Ops): The front desk needs a same-day calendar view for all providers.",
+      "ambiguity_notes": []
+    },
+    {
+      "requirement_id": "REQ-028",
+      "source_file": "BT-004.txt",
+      "statement": "Store managers need a real-time dashboard for stock levels across every warehouse",
+      "priority": "must_have",
+      "constraints": [
+        "real-time updates"
+      ],
+      "speaker_or_role": "Owen (Warehouse Lead)",
+      "evidence": "Owen (Warehouse Lead): Store managers need a real-time dashboard for stock levels across every warehouse.",
+      "ambiguity_notes": []
+    },
+    {
+      "requirement_id": "REQ-029",
+      "source_file": "BT-004.txt",
+      "statement": "Buyers should see low-stock alerts and reorder suggestions, but they should not be able to adjust quantities",
+      "priority": "should_have",
+      "constraints": [],
+      "speaker_or_role": "Priya (Operations)",
+      "evidence": "Priya (Operations): Buyers should see low-stock alerts and reorder suggestions, but they should not be able to adjust quantities.",
+      "ambiguity_notes": []
+    },
+    {
+      "requirement_id": "REQ-030",
+      "source_file": "BT-004.txt",
+      "statement": "Warehouse supervisors need permission to adjust stock after cycle counts",
+      "priority": "must_have",
+      "constraints": [],
+      "speaker_or_role": "Owen (Warehouse Lead)",
+      "evidence": "Owen (Warehouse Lead): Warehouse supervisors need permission to adjust stock after cycle counts.",
+      "ambiguity_notes": []
+    },
+    {
+      "requirement_id": "REQ-031",
+      "source_file": "BT-004.txt",
+      "statement": "Every manual quantity change must have audit logging with who changed it, the old value, the new value, and the reason",
+      "priority": "must_have",
+      "constraints": [
+        "audit logging"
+      ],
+      "speaker_or_role": "Priya (Operations)",
+      "evidence": "Priya (Operations): Every manual quantity change must have audit logging with who changed it, the old value, the new value, and the reason.",
+      "ambiguity_notes": []
+    },
+    {
+      "requirement_id": "REQ-032",
+      "source_file": "BT-004.txt",
+      "statement": "We also need exportable reports by location and product category",
+      "priority": "must_have",
+      "constraints": [],
+      "speaker_or_role": "Owen (Warehouse Lead)",
+      "evidence": "Owen (Warehouse Lead): We also need exportable reports by location and product category.",
+      "ambiguity_notes": []
+    }
+  ],
+  "solutions": [
+    {
+      "solution_id": "SOL-001",
+      "source_file": "ET-001.txt",
+      "decision": "So for the portal, I'm thinking Next.js on the front end, FastAPI backend. Auth via Auth0.",
+      "related_area": "authentication and access control",
+      "technology_choices": [
+        "Next.js",
+        "FastAPI",
+        "Auth0"
+      ],
+      "scope_limitations": [],
+      "deferred_or_descoped_items": [],
+      "evidence": "Dev (Amir): So for the portal, I'm thinking Next.js on the front end, FastAPI backend. Auth via Auth0.",
+      "assumptions": []
+    },
+    {
+      "solution_id": "SOL-002",
+      "source_file": "ET-001.txt",
+      "decision": "Makes sense. For the ticket system, we could use a simple state machine - open, in-progress, resolved. Routing can be a rules engine based on keywords in the ticket body.",
+      "related_area": "support tickets",
+      "technology_choices": [],
+      "scope_limitations": [],
+      "deferred_or_descoped_items": [],
+      "evidence": "Dev (Priya): Makes sense. For the ticket system, we could use a simple state machine - open, in-progress, resolved. Routing can be a rules engine based on keywords in the ticket body.",
+      "assumptions": [
+        "Assumes keyword matching is sufficient for ticket routing."
+      ]
+    },
+    {
+      "solution_id": "SOL-003",
+      "source_file": "ET-001.txt",
+      "decision": "Yeah. I was thinking we store tickets in Postgres, account history in the same DB. Should be fine for the scale they're talking about.",
+      "related_area": "support tickets",
+      "technology_choices": [
+        "Postgres"
+      ],
+      "scope_limitations": [],
+      "deferred_or_descoped_items": [],
+      "evidence": "Dev (Amir): Yeah. I was thinking we store tickets in Postgres, account history in the same DB. Should be fine for the scale they're talking about.",
+      "assumptions": [
+        "Assumes the selected data store handles expected scale."
+      ]
+    },
+    {
+      "solution_id": "SOL-004",
+      "source_file": "ET-001.txt",
+      "decision": "What about notifications? I can hook up SendGrid for email pretty quickly.",
+      "related_area": "notifications",
+      "technology_choices": [
+        "SendGrid"
+      ],
+      "scope_limitations": [],
+      "deferred_or_descoped_items": [],
+      "evidence": "Dev (Priya): What about notifications? I can hook up SendGrid for email pretty quickly.",
+      "assumptions": []
+    },
+    {
+      "solution_id": "SOL-005",
+      "source_file": "ET-001.txt",
+      "decision": "Let's do that. We'll skip SMS for now unless they push for it.",
+      "related_area": "notifications",
+      "technology_choices": [],
+      "scope_limitations": [
+        "Decision is explicitly limited for the initial scope."
+      ],
+      "deferred_or_descoped_items": [
+        "SMS notifications"
+      ],
+      "evidence": "Dev (Amir): Let's do that. We'll skip SMS for now unless they push for it.",
+      "assumptions": [
+        "Assumes deferred scope is acceptable to the business."
+      ]
+    },
+    {
+      "solution_id": "SOL-006",
+      "source_file": "ET-001.txt",
+      "decision": "Agreed. I'll start on the ticket UI. You take auth and account history?",
+      "related_area": "authentication and access control",
+      "technology_choices": [],
+      "scope_limitations": [],
+      "deferred_or_descoped_items": [],
+      "evidence": "Dev (Priya): Agreed. I'll start on the ticket UI. You take auth and account history?",
+      "assumptions": []
+    },
+    {
+      "solution_id": "SOL-007",
+      "source_file": "ET-001.txt",
+      "decision": "Sure. History page will show the last 12 months by default with a load-more for older records.",
+      "related_area": "account history",
+      "technology_choices": [],
+      "scope_limitations": [
+        "History defaults to 12 months."
+      ],
+      "deferred_or_descoped_items": [],
+      "evidence": "Dev (Amir): Sure. History page will show the last 12 months by default with a load-more for older records.",
+      "assumptions": [
+        "Assumes default view behavior satisfies the business need."
+      ]
+    },
+    {
+      "solution_id": "SOL-008",
+      "source_file": "ET-002.txt",
+      "decision": "For payments, let's use Stripe Checkout and Stripe webhooks. We won't touch raw card data.",
+      "related_area": "payments",
+      "technology_choices": [
+        "Stripe"
+      ],
+      "scope_limitations": [],
+      "deferred_or_descoped_items": [],
+      "evidence": "Dev (Nora): For payments, let's use Stripe Checkout and Stripe webhooks. We won't touch raw card data.",
+      "assumptions": []
+    },
+    {
+      "solution_id": "SOL-009",
+      "source_file": "ET-002.txt",
+      "decision": "The refund path can call the Stripe refunds API directly from the support console. That gets us moving quickly.",
+      "related_area": "refunds",
+      "technology_choices": [
+        "Stripe"
+      ],
+      "scope_limitations": [],
+      "deferred_or_descoped_items": [],
+      "evidence": "Dev (Eli): The refund path can call the Stripe refunds API directly from the support console. That gets us moving quickly.",
+      "assumptions": []
+    },
+    {
+      "solution_id": "SOL-010",
+      "source_file": "ET-002.txt",
+      "decision": "Manual approval can come later. For MVP, support agents will issue refunds and finance can review the Stripe dashboard.",
+      "related_area": "refunds",
+      "technology_choices": [
+        "Stripe"
+      ],
+      "scope_limitations": [],
+      "deferred_or_descoped_items": [],
+      "evidence": "Dev (Nora): Manual approval can come later. For MVP, support agents will issue refunds and finance can review the Stripe dashboard.",
+      "assumptions": [
+        "Assumes deferred scope is acceptable to the business."
+      ]
+    },
+    {
+      "solution_id": "SOL-011",
+      "source_file": "ET-002.txt",
+      "decision": "We can store refund reason codes in Postgres and send status emails with SendGrid.",
+      "related_area": "notifications",
+      "technology_choices": [
+        "Postgres",
+        "SendGrid"
+      ],
+      "scope_limitations": [],
+      "deferred_or_descoped_items": [],
+      "evidence": "Dev (Eli): We can store refund reason codes in Postgres and send status emails with SendGrid.",
+      "assumptions": []
+    },
+    {
+      "solution_id": "SOL-012",
+      "source_file": "ET-003.txt",
+      "decision": "We can build the booking UI in React and use FastAPI for appointments.",
+      "related_area": "appointment booking",
+      "technology_choices": [
+        "FastAPI",
+        "React"
+      ],
+      "scope_limitations": [],
+      "deferred_or_descoped_items": [],
+      "evidence": "Dev (Sam): We can build the booking UI in React and use FastAPI for appointments.",
+      "assumptions": []
+    },
+    {
+      "solution_id": "SOL-013",
+      "source_file": "ET-003.txt",
+      "decision": "Let's store appointments in Postgres with patient ID, provider ID, time, and status.",
+      "related_area": "appointment booking",
+      "technology_choices": [
+        "Postgres"
+      ],
+      "scope_limitations": [],
+      "deferred_or_descoped_items": [],
+      "evidence": "Dev (Isha): Let's store appointments in Postgres with patient ID, provider ID, time, and status.",
+      "assumptions": []
+    },
+    {
+      "solution_id": "SOL-014",
+      "source_file": "ET-003.txt",
+      "decision": "For reminders, SendGrid email only is simplest. SMS can be a later add-on if the clinic asks again.",
+      "related_area": "notifications",
+      "technology_choices": [
+        "SendGrid"
+      ],
+      "scope_limitations": [
+        "Reminder implementation is email-only."
+      ],
+      "deferred_or_descoped_items": [],
+      "evidence": "Dev (Sam): For reminders, SendGrid email only is simplest. SMS can be a later add-on if the clinic asks again.",
+      "assumptions": [
+        "Assumes deferred scope is acceptable to the business."
+      ]
+    },
+    {
+      "solution_id": "SOL-015",
+      "source_file": "ET-003.txt",
+      "decision": "Provider access can use the same authenticated user table we already have.",
+      "related_area": "authentication and access control",
+      "technology_choices": [],
+      "scope_limitations": [],
+      "deferred_or_descoped_items": [],
+      "evidence": "Dev (Sam): Provider access can use the same authenticated user table we already have.",
+      "assumptions": []
+    },
+    {
+      "solution_id": "SOL-016",
+      "source_file": "ET-004.txt",
+      "decision": "The dashboard can read from the warehouse database through a nightly ETL into Postgres.",
+      "related_area": "general implementation",
+      "technology_choices": [
+        "Postgres"
+      ],
+      "scope_limitations": [
+        "Updates are nightly rather than real-time."
+      ],
+      "deferred_or_descoped_items": [],
+      "evidence": "Dev (Jon): The dashboard can read from the warehouse database through a nightly ETL into Postgres.",
+      "assumptions": []
+    },
+    {
+      "solution_id": "SOL-017",
+      "source_file": "ET-004.txt",
+      "decision": "For permissions, let's keep one operations role for launch so everyone can view and adjust inventory.",
+      "related_area": "inventory",
+      "technology_choices": [],
+      "scope_limitations": [],
+      "deferred_or_descoped_items": [],
+      "evidence": "Dev (Jon): For permissions, let's keep one operations role for launch so everyone can view and adjust inventory.",
+      "assumptions": []
+    },
+    {
+      "solution_id": "SOL-018",
+      "source_file": "ET-004.txt",
+      "decision": "Audit logging is important, but we can defer audit later and rely on database backups for now.",
+      "related_area": "audit logging",
+      "technology_choices": [],
+      "scope_limitations": [
+        "Decision is explicitly limited for the initial scope."
+      ],
+      "deferred_or_descoped_items": [
+        "Audit logging"
+      ],
+      "evidence": "Dev (Leah): Audit logging is important, but we can defer audit later and rely on database backups for now.",
+      "assumptions": [
+        "Assumes deferred scope is acceptable to the business."
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "gap_id": "GAP-001",
+      "type": "scope_mismatch",
+      "requirement_refs": [
+        "REQ-003"
+      ],
+      "solution_refs": [
+        "SOL-002",
+        "SOL-003",
+        "SOL-006"
+      ],
+      "description": "Ticket routing is addressed, but the different SLA obligations are not represented in the engineering plan.",
+      "suggested_action": "Add SLA policy fields, timers, escalation rules, and tests for billing, technical, and general tiers.",
+      "confidence": "high",
+      "reasoning": "Engineering discussed routing mechanics but no SLA enforcement."
+    },
+    {
+      "gap_id": "GAP-002",
+      "type": "scope_mismatch",
+      "requirement_refs": [
+        "REQ-008"
+      ],
+      "solution_refs": [
+        "SOL-003",
+        "SOL-006",
+        "SOL-007"
+      ],
+      "description": "Business asked for at least 24 months of history, but engineering only committed to a 12-month default with older records behind load-more.",
+      "suggested_action": "Confirm whether load-more satisfies the 24-month requirement and define acceptance criteria for history range and filters.",
+      "confidence": "high",
+      "reasoning": "The requirement and solution mention different history ranges."
+    },
+    {
+      "gap_id": "GAP-003",
+      "type": "unaddressed_requirement",
+      "requirement_refs": [
+        "REQ-010"
+      ],
+      "solution_refs": [],
+      "description": "GDPR compliance is required for EU operations but no privacy, retention, export, or deletion implementation was discussed.",
+      "suggested_action": "Add GDPR-specific implementation decisions and compliance acceptance criteria.",
+      "confidence": "high",
+      "reasoning": "The business transcript names GDPR; engineering decisions do not."
+    },
+    {
+      "gap_id": "GAP-004",
+      "type": "unaddressed_requirement",
+      "requirement_refs": [
+        "REQ-013"
+      ],
+      "solution_refs": [
+        "SOL-001",
+        "SOL-006",
+        "SOL-015"
+      ],
+      "description": "Admin impersonation was requested but is missing from the engineering plan.",
+      "suggested_action": "Design audited impersonation with permission checks and support-session logging.",
+      "confidence": "high",
+      "reasoning": "Auth is planned, but impersonation is not."
+    },
+    {
+      "gap_id": "GAP-005",
+      "type": "scope_mismatch",
+      "requirement_refs": [
+        "REQ-015"
+      ],
+      "solution_refs": [
+        "SOL-009",
+        "SOL-010",
+        "SOL-011",
+        "SOL-018"
+      ],
+      "description": "Refund approval is required for launch but engineering deferred it.",
+      "suggested_action": "Move approval workflow into launch scope or get explicit business sign-off.",
+      "confidence": "high",
+      "reasoning": "Engineering deferred a must-have workflow."
+    },
+    {
+      "gap_id": "GAP-006",
+      "type": "unaddressed_requirement",
+      "requirement_refs": [
+        "REQ-017"
+      ],
+      "solution_refs": [
+        "SOL-008",
+        "SOL-009",
+        "SOL-010"
+      ],
+      "description": "PCI compliance is a business constraint but is not called out in the payment implementation plan.",
+      "suggested_action": "Document card-data boundaries, tokenization, audit responsibilities, and PCI validation scope.",
+      "confidence": "high",
+      "reasoning": "Payment technology is mentioned without compliance controls."
+    },
+    {
+      "gap_id": "GAP-007",
+      "type": "unaddressed_requirement",
+      "requirement_refs": [
+        "REQ-022"
+      ],
+      "solution_refs": [],
+      "description": "HIPAA/privacy requirements are not addressed in the appointment implementation plan.",
+      "suggested_action": "Specify PHI handling, access controls, logging, retention, and vendor constraints.",
+      "confidence": "high",
+      "reasoning": "The business transcript names HIPAA; engineering decisions do not."
+    },
+    {
+      "gap_id": "GAP-008",
+      "type": "scope_mismatch",
+      "requirement_refs": [
+        "REQ-026"
+      ],
+      "solution_refs": [
+        "SOL-004",
+        "SOL-011",
+        "SOL-014"
+      ],
+      "description": "The reminder channel requested by business includes SMS or phone, while engineering only planned email reminders.",
+      "suggested_action": "Confirm accepted reminder channels and add SMS/phone support if required.",
+      "confidence": "medium",
+      "reasoning": "Engineering chose a narrower notification channel."
+    },
+    {
+      "gap_id": "GAP-009",
+      "type": "scope_mismatch",
+      "requirement_refs": [
+        "REQ-028"
+      ],
+      "solution_refs": [
+        "SOL-016",
+        "SOL-017"
+      ],
+      "description": "Business asked for real-time stock visibility, but engineering proposed delayed synchronization.",
+      "suggested_action": "Define freshness SLA and implement event-driven or streaming updates if real-time is required.",
+      "confidence": "high",
+      "reasoning": "The stated update frequencies conflict."
+    },
+    {
+      "gap_id": "GAP-010",
+      "type": "implicit_assumption",
+      "requirement_refs": [
+        "REQ-002"
+      ],
+      "solution_refs": [
+        "SOL-002"
+      ],
+      "description": "Keyword-based routing assumes ticket body text is sufficient to choose the correct support tier.",
+      "suggested_action": "Validate routing accuracy expectations and add fallback/manual triage rules.",
+      "confidence": "medium",
+      "reasoning": "Engineering introduced an implementation assumption not confirmed by business."
+    }
+  ],
+  "warnings": [],
+  "errors": [
+    {
+      "agent": "requirements_agent",
+      "source_file": "BT-001.txt",
+      "message": "OPENAI_API_KEY is not set.",
+      "raw_response": null,
+      "recoverable": true
+    },
+    {
+      "agent": "requirements_agent",
+      "source_file": "BT-002.txt",
+      "message": "OPENAI_API_KEY is not set.",
+      "raw_response": null,
+      "recoverable": true
+    },
+    {
+      "agent": "requirements_agent",
+      "source_file": "BT-003.txt",
+      "message": "OPENAI_API_KEY is not set.",
+      "raw_response": null,
+      "recoverable": true
+    },
+    {
+      "agent": "requirements_agent",
+      "source_file": "BT-004.txt",
+      "message": "OPENAI_API_KEY is not set.",
+      "raw_response": null,
+      "recoverable": true
+    },
+    {
+      "agent": "solution_agent",
+      "source_file": "ET-001.txt",
+      "message": "OPENAI_API_KEY is not set.",
+      "raw_response": null,
+      "recoverable": true
+    },
+    {
+      "agent": "solution_agent",
+      "source_file": "ET-002.txt",
+      "message": "OPENAI_API_KEY is not set.",
+      "raw_response": null,
+      "recoverable": true
+    },
+    {
+      "agent": "solution_agent",
+      "source_file": "ET-003.txt",
+      "message": "OPENAI_API_KEY is not set.",
+      "raw_response": null,
+      "recoverable": true
+    },
+    {
+      "agent": "solution_agent",
+      "source_file": "ET-004.txt",
+      "message": "OPENAI_API_KEY is not set.",
+      "raw_response": null,
+      "recoverable": true
+    },
+    {
+      "agent": "gap_analysis_agent",
+      "source_file": null,
+      "message": "OPENAI_API_KEY is not set.",
+      "raw_response": null,
+      "recoverable": true
+    }
+  ]
+}

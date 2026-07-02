@@ -1,0 +1,6 @@
+Business Team Meeting - Payments and Refund Portal | BT-002
+Maya (Product Lead): The finance team needs a payments portal where customers can see invoices, pay open balances, and request refunds.
+Luis (Finance Ops): Refunds over 500 dollars must require manager approval before money is returned. Smaller refunds should still keep a reason code.
+Maya (Product Lead): We also need PCI compliance. We should not store raw card numbers, and the client wants the compliance boundary documented.
+Luis (Finance Ops): Customers need email updates when a refund is approved, rejected, or paid out.
+Maya (Product Lead): Support admins need to search refunds by invoice number and customer account.

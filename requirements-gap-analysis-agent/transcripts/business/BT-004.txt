@@ -1,0 +1,6 @@
+Business Team Meeting - Inventory Dashboard | BT-004
+Owen (Warehouse Lead): Store managers need a real-time dashboard for stock levels across every warehouse.
+Priya (Operations): Buyers should see low-stock alerts and reorder suggestions, but they should not be able to adjust quantities.
+Owen (Warehouse Lead): Warehouse supervisors need permission to adjust stock after cycle counts.
+Priya (Operations): Every manual quantity change must have audit logging with who changed it, the old value, the new value, and the reason.
+Owen (Warehouse Lead): We also need exportable reports by location and product category.

@@ -1,0 +1,6 @@
+Engineering Team Meeting - Payments and Refund Portal | ET-002
+Dev (Nora): For payments, let's use Stripe Checkout and Stripe webhooks. We won't touch raw card data.
+Dev (Eli): The refund path can call the Stripe refunds API directly from the support console. That gets us moving quickly.
+Dev (Nora): Manual approval can come later. For MVP, support agents will issue refunds and finance can review the Stripe dashboard.
+Dev (Eli): We can store refund reason codes in Postgres and send status emails with SendGrid.
+Dev (Nora): Search by invoice number is straightforward if we keep invoice IDs on the refund record.

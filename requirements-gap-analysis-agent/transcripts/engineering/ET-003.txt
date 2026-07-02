@@ -1,0 +1,6 @@
+Engineering Team Meeting - Healthcare Appointment Booking | ET-003
+Dev (Sam): We can build the booking UI in React and use FastAPI for appointments.
+Dev (Isha): Let's store appointments in Postgres with patient ID, provider ID, time, and status.
+Dev (Sam): For reminders, SendGrid email only is simplest. SMS can be a later add-on if the clinic asks again.
+Dev (Isha): Front desk can have a calendar view with filters by provider.
+Dev (Sam): Provider access can use the same authenticated user table we already have.
